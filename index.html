@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New Kashmir Footwear</title>
+
+  <link rel="icon" href="final_logo-removebg-preview.png" type="image/png">
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* Add this to your CSS */
+html {
+  scroll-padding-top: 70px; /* adjust this value to your navbar height */
+}
+
+    :root{
+      --primary:#004aad;   /* Royal Blue */
+      --accent:#3b82f6;    /* Bright Blue Accent */
+      --muted:#6c757d;
+      --card-radius:12px;
+    }
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f7f9fb;
+      color: #222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+ /* Hero Section with Faded Background Image */
+.hero {
+  position: relative;
+  background: linear-gradient(90deg, rgba(237,246,255,0.8), rgba(255,255,255,0.8)),
+              url('bgshoesimg2.jpeg') no-repeat center center;
+  background-size: cover;
+  padding: 48px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  color: #222; /* fallback color */
+}
+
+/* Optional overlay for readability */
+.hero::before {
+  content: "";
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(255,255,255,0.15); /* adjust opacity for fade */
+  z-index:1;
+}
+
+/* Make hero text pop and restore royal blue */
+.hero h1 {
+  color: var(--primary); /* royal blue */
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  color: var(--primary); /* royal blue */
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+/* Hero text pop on hover */
+.hero h1:hover,
+.hero p:hover {
+  transform: scale(1.05); /* slightly enlarge */
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.2); /* soft shadow */
+  transition: transform 0.3s ease, text-shadow 0.3s ease; /* smooth effect */
+  cursor: default; /* optional: shows normal cursor */
+}
+
+
+
+    /* Navbar */
+    .navbar-light .navbar-brand { 
+  color: var(--primary); 
+  font-weight: 700; 
+}
+
+.nav-link { 
+  color: #333 !important; 
+  font-weight: 500; 
+  transition: all 0.3s ease-in-out;
+  padding: 6px 10px;   /* space for border */
+  border: 2px solid transparent; /* invisible by default */
+  border-radius: 6px;  /* optional: smooth corners */
+}
+
+.nav-link:hover {
+  border: 2px solid #004aad;
+}
+
+
+    /* Section headings */
+    
+    .section-title { color:var(--primary); font-weight:700; margin-bottom:18px; }
+
+  /* Our Shop Section */
+.shop-img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.shop-img-card { 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  border: none;
+}
+
+.shop-img-card:hover { 
+  transform: translateY(-6px) scale(1.03); 
+  box-shadow: 0 14px 40px rgba(32,40,60,0.12); 
+}
+
+.card-text { 
+  font-size: 0.95rem; 
+  line-height: 1.4;
+  margin: 0;
+}
+
+.shop-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 40px rgba(32,40,60,0.15);
+}
+
+/* Responsive tweaks for smaller devices */
+@media (max-width: 992px) {
+  .shop-img { height: 200px; }
+}
+
+@media (max-width: 768px) {
+  .shop-img { height: 180px; }
+}
+
+@media (max-width: 576px){
+  .shop-img { height: auto; }
+  .shop-img-card { margin-bottom: 1rem; }
+}
+
+    /* Product cards */
+    .product-card {
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 0;
+      box-shadow: 0 6px 22px rgba(32,40,60,0.06);
+      transition: transform .22s ease, box-shadow .22s ease;
+      background: white;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(32,40,60,0.10); }
+    .product-card img{ height:200px; width:100%; object-fit:cover; }
+
+    /* Contact cards */
+    .contact-card {
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(32,40,60,0.06);
+      border: 0;
+      padding:22px;
+      background: white;
+    }
+    .contact-info { font-weight:600; font-size:1.05rem; color:#222; }
+    .contact-sub { color:var(--muted); margin-bottom:12px; }
+
+    /* Buttons */
+    .btn-primary-ghost {
+      background: transparent;
+      border: 1.6px solid var(--primary);
+      color: var(--primary);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-weight:600;
+    }
+
+    /* Map */
+    .map-embed { border-radius:12px; overflow:hidden; width:100%; height:360px; border:0; }
+
+    /* Floating WhatsApp */
+   .whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 70px;   /* increased size */
+  height: 70px;  /* increased size */
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px; /* bigger icon */
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  z-index: 1050;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* Pop out on click */
+.whatsapp-float:active {
+  transform: scale(1.2);
+}
+
+/* Call Button Styling */
+.call-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+  width: 70px;
+  text-decoration: none;
+  height: 70px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color:white; /* you can match WhatsApp green or any color */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.call-button i {
+  font-size: 28px;
+}
+
+.call-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+
+    /* Footer */
+    footer { background:var(--primary); color:white; padding:18px 0; margin-top:30px; text-align:center; }
+
+    /* Owner gallery specifics */
+    .owner-gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(32,40,60,0.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .owner-gallery img:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(32,40,60,0.12); }
+
+    /* Responsive tweaks */
+    @media (max-width:576px){
+      .hero h1{ font-size:1.6rem; }
+      .product-card img{ height:170px; }
+      .map-embed{ height:300px; }
+      .owner-gallery img { height:160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+    <a class="navbar-brand" href="#" 
+   style="display:inline-block; transition:transform 0.3s ease;" 
+   onmouseover="this.style.transform='scale(1.1)'" 
+   onmouseout="this.style.transform='scale(1)'">
+    <img src="cropped_circle_image.png" alt="Logo" class="me-2" style="height:40px; width:40px; border-radius:50%; border:2px solid #004aad;">
+   New Kashmir Footwear
+</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#owner">Owner</a></li>
+          <li class="nav-item"><a class="nav-link" href="#our-shop">Our Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>NEW KASHMIR FOOTWEAR</h1>
+      <p>Owned by Mr. Ahmad Fuzail Khan — Trusted footwear for 30+ years in Lakhimpur Kheri</p>
+    </div>
+  </header>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-md-6">
+        <h2 class="section-title">About Us</h2>
+        <p class="mb-3">
+          New Kashmir Footwear is a well-established and renowned triple storey footwear showroom in Lakhimpur Kheri. 
+          We provide durable, comfortable and stylish footwear for men, women and children. 
+          Our legacy and customer trust run for decades.
+        </p>
+        <p class="text-muted mb-0"><strong>Owner:</strong> Mr. Ahmad Fuzail Khan</p>
+      </div>
+      <div class="col-md-6 text-center">
+        <!-- owner + shop images -->
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          
+      <!-- Owner Image (circular) -->
+<img src="owner4.jpg" 
+  alt="Owner - Mr Ahmad Fuzail Khan" 
+  width="300" height="300"
+  style="object-fit:cover; border-radius:50%; margin-top:4cm;
+         box-shadow:0px 4px 15px rgba(0,0,0,0.2); transition:all 0.3s ease;"
+  onmouseover="this.style.transform='scale(1.08)'; this.style.boxShadow='0px 8px 20px rgba(0,0,0,0.35)';"
+  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0px 4px 15px rgba(0,0,0,0.2)';">
+
+<!-- Shop Image (rectangular) -->
+<img src="shopimg3.jpg" 
+  alt="New Kashmir Footwear Shop" 
+  style="max-width:300px; height:auto; border-radius:20px; 
+         box-shadow:0px 4px 15px rgba(0,0,0,0.2); transition:all 0.3s ease;"
+  onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0px 8px 20px rgba(0,0,0,0.35)';"
+  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0px 4px 15px rgba(0,0,0,0.2)';">
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- OWNER GALLERY (NEW, added space for more pictures) -->
+  <section id="owner" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">Meet Our Owner</h2>
+      <p class="text-center text-muted mb-4">Mr. Ahmad Fuzail Khan — proud owner of New Kashmir Footwear. Running the business since 1995.</p>
+
+      <div class="row g-4 owner-gallery">
+        <!-- Add/replace these image filenames with your actual photos -->
+        <div class="col-6 col-sm-4 col-md-3">
+          <img src="owner5.jpg" alt="Owner Photo 1" class="img-fluid">
+        </div>
+        <div class="col-6 col-sm-4 col-md-3">
+          <img src="owner9.jpg" alt="Owner Photo 2" class="img-fluid">
+        </div>
+        <div class="col-6 col-sm-4 col-md-3">
+          <img src="owner7.jpg" alt="Owner Photo 3" class="img-fluid">
+        </div>
+        <div class="col-6 col-sm-4 col-md-3">
+          <img src="owner8.jpg" alt="Owner Photo 4" class="img-fluid">
+        </div>
+
+        <!-- You can add more columns the same way; grid will wrap responsively -->
+        <!-- Example extra slots (copy/paste as many as needed) -->
+        <!--
+        <div class="col-6 col-sm-4 col-md-3">
+          <img src="owner5.jpg" alt="Owner Photo 5" class="img-fluid">
+        </div>
+        -->
+      </div>
+
+      <p class="mt-4 text-center text-muted fst-italic">Owner and Founder</p>
+    </div>
+  </section>
+
+
+
+<!-- Our Shop Section -->
+<section id="our-shop" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center">Our Shop</h2>
+    <p class="text-center text-muted mb-4">
+      Welcome to New Kashmir Footwear! Explore our wide range of stylish, comfortable, and high-quality shoes for every occasion. Step in and experience footwear like never before.
+    </p>
+
+    <div class="row g-4">
+      <!-- Shop Card 1 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg3.jpg" alt="Shop Interior 1" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Step into quality. Find us at New Kashmir Footwear</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 2 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg2.jpg" alt="Shop Interior 2" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Family-owned and customer-focused. We're here to help you step out in style.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 3 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg6.jpg" alt="Shop Exterior" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Find your fit. Our friendly team is ready to assist you</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 4 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg4.jpg" alt="Kids Section" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center"style="color:#004aad;">Explore endless choices. Our walls are a testament to our wide selection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 5 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg10-removebg-preview-removebg-preview.jpg" alt="Display Racks" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Lace up and go. The latest sneakers for every stride.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 6 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg7.jpg" alt="Cash Counter" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Elevate your look. Browse our collection of stylish and modern footwear</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Card 7 -->
+<div class="col-12 col-sm-6 col-md-4">
+  <div class="card shop-img-card h-100 shadow-sm rounded">
+    <img src="shopimg5.jpg" alt="Sports Section" class="card-img-top shop-img">
+    <div class="card-body">
+      <p class="card-text text-muted text-center" style="color:#004aad;">
+        Relax and find your perfect pair. We have comfort and style in stock
+      </p>
+    </div>
+  </div>
+</div>
+
+      <!-- Shop Card 8 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shop-img-card h-100 shadow-sm rounded">
+          <img src="shopimg9.jpg" alt="Trial Area" class="card-img-top shop-img">
+          <div class="card-body">
+            <p class="card-text text-muted text-center" style="color:#004aad;">Your next favorite shoes are waiting. Come on in and discover them.</p>
+          </div>
+        </div>
+      </div>
+
+     <!-- Shop Card 9 -->
+<div class="col-12 col-sm-6 col-md-4">
+  <div class="card shop-img-card h-100 shadow-sm rounded">
+    <img src="shopimg8.jpg" alt="Showcase Wall" class="card-img-top shop-img">
+    <div class="card-body">
+      <p class="card-text text-muted text-center" style="color:#004aad;">
+        Performance and style combined. Your journey to better footwear starts here.
+      </p>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+
+ <!-- PRODUCTS -->
+<section id="products" class="py-5 bg-white">
+  <div class="container">
+    <h2 class="section-title text-center">Featured Products</h2>
+    <p class="text-center text-muted mb-4">
+      Step into style with New Kashmir Footwear — premium quality shoes trusted by Lakhimpur Kheri since day one.
+    </p>
+
+    <div class="row gy-4">
+      <!-- Product 1 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoes1.avif" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Adidas Terex Shoes</h5>
+            <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹3000</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoesimg5.jpeg" alt="Red Chief" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Red Chief Leather Shoes</h5>
+            <p class="text-muted mb-2">Premium leather footwear combining durability with timeless class.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹3699</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoesimg4.avif" alt="Kids shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Puma Nitro Shoes</h5>
+            <p class="text-muted mb-2">High-performance running shoes with advanced cushioning and speed.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹2899</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoes2.webp" alt="Sports Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Ladies Sandals</h5>
+            <p class="text-muted mb-2">Elegant, lightweight sandals designed for everyday comfort and style</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹1799</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoes3.webp" alt="Women’s Heels" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Kids’ Wear</h5>
+            <p class="text-muted mb-2">Fun, durable shoes made to keep up with active little feet.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹1399</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="product-card">
+          <img src="shoeimg7.jpeg" alt="Kids Sandals" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Nike Air Max</h5>
+            <p class="text-muted mb-2">Iconic sneakers with superior cushioning and street-style appeal.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><strong>₹3399</strong></div>
+              <div class="d-flex gap-2">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title">Contact & Visit</h2>
+        <p class="text-muted">Reach us instantly — call, text, or get directions with a single tap!</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Address -->
+        <div class="col-12 col-md-4">
+          <div class="contact-card text-center h-100">
+            <i class="fas fa-map-marker-alt fa-2x text-danger mb-2"></i>
+            <div class="contact-info">Kashmir Footwear</div>
+            <div class="contact-sub">Guru Gobind Singh Marg, Bajpai Colony, Maharaj Nagar, Lakhimpur, UP 262701</div>
+            <a class="btn btn-primary-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Kashmir+Footwear,+Lakhimpur+Kheri,+Uttar+Pradesh" target="_blank">
+              <i class="fas fa-route me-2"></i>Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-12 col-md-4">
+          <div class="contact-card text-center h-100">
+            <i class="fas fa-phone fa-2x text-success mb-2"></i>
+            <div class="contact-info">+91-9335513351</div>
+            <div class="contact-sub">Call for enquiries & stock availability</div>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="tel:+919335513351" class="btn btn-outline-success btn-sm"><i class="fas fa-phone"></i> Call</a>
+              <a href="https://wa.me/919335513351" target="_blank" class="btn btn-success btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-12 col-md-4">
+          <div class="contact-card text-center h-100">
+            <i class="fas fa-envelope fa-2x text-warning mb-2"></i>
+            <div class="contact-info">ahmadfuzailkhan1996@gmail.com</div>
+            <div class="contact-sub">Email us for bulk orders or business enquiries</div>
+            <a href="mailto:ahmadfuzailkhan1996@gmail.com" class="btn btn-outline-warning btn-sm"><i class="fas fa-paper-plane me-2"></i>Send Email</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location Section -->
+<section id="location" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Location</h2>
+    <p class="text-center text-muted mb-4">
+      Visit us at our shop in Lakhimpur Kheri. Find us easily using the map below.
+    </p>
+
+    <!-- Map -->
+    <div class="mt-4">
+      <iframe class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.7961881198794!2d80.77678290251153!3d27.945557328006743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f351d017bb839%3A0x8bb0d568ecdfa850!2sKASHMIR%20FOOTWEAR!5e0!3m2!1sen!2sin!4v1756722738190!5m2!1sen!2sin"
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+          &copy; 2025 New Kashmir Footwear — Lakhimpur Kheri
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="tel:+919335513351" class="text-white me-3">+91-9335513351</a>
+          <a href="mailto:ahmadfuzailkhan1996@gmail.com" class="text-white">ahmadfuzailkhan1996@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/919335513351" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Call Button (Bottom Left) -->
+<a href="tel:+919335513351" class="call-button">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+</body>
+</html>
