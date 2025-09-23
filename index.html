@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>New Kashmir Footwear</title>
+  <!-- Three.js + Vanta.js (Fog Effect) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.fog.min.js"></script>
+
 
   <link rel="icon" href="final_logo-removebg-preview.png" type="image/png">
 
@@ -268,6 +272,122 @@ html {
       .map-embed{ height:300px; }
       .owner-gallery img { height:160px; }
     }
+
+
+    /* DIWALI SPECIAL */
+    /* Add this to your CSS */
+
+/* Update your existing .diwali-banner CSS with this */
+/* Diwali Banner Styling */
+/* ===== DIWALI BANNER STYLING ===== */
+.diwali-banner {
+  background: linear-gradient(135deg, #ff9d2f, #ff512f, #8e44ad);
+  color: #fff;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.diwali-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Left side text */
+.diwali-content .container {
+  flex: 1;
+  min-width: 280px;
+  max-width: 500px;
+}
+
+.diwali-content h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  color: gold;
+  text-shadow: 0 0 15px rgba(255,215,0,0.9), 0 0 30px #ff6f00;
+  transition: all 0.4s ease;
+}
+
+.diwali-content p {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  font-weight: 600;
+  color: #fff9e6;
+  transition: all 0.3s ease;
+}
+
+.btn-diwali {
+  display: inline-block;
+  background: gold;
+  color: #6a1b9a;
+  padding: 12px 25px;
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.4s ease;
+}
+
+.btn-diwali:hover {
+  background: #fff;
+  color: #ff512f;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px gold, 0 0 40px orange;
+}
+
+/* Right side image */
+/* Right side image */
+.diwali-pic {
+  flex: 1;
+  min-width: 280px;
+  max-width: 450px;
+  text-align: center;
+}
+
+.diwali-img {
+  width: 100%;
+  max-width: 400px;   /* Increased image size */
+  height: auto;
+  border-radius: 20px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.diwali-img:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 30px gold, 0 0 60px orange;
+}
+
+/* Hover highlight effect for text */
+.diwali-content:hover h1,
+.diwali-content:hover p {
+  transform: scale(1.05);
+  color: #ffe066;
+  text-shadow: 0 0 20px #ffea00, 0 0 40px #ff6f00;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .diwali-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .diwali-content .container {
+    max-width: 100%;
+  }
+}
+
+
   </style>
 </head>
 <body>
@@ -301,12 +421,25 @@ html {
   </nav>
 
   <!-- HERO -->
-  <header class="hero">
+  <!-- <header class="hero">
     <div class="container">
       <h1>NEW KASHMIR FOOTWEAR</h1>
       <p>Owned by Mr. Ahmad Fuzail Khan — Trusted footwear for 30+ years in Lakhimpur Kheri</p>
     </div>
-  </header>
+  </header> -->
+
+<section class="diwali-banner" id="diwali-banner">
+    <div class="diwali-content">
+        <div class="container">
+            <h1>BIG DIWALI SALE!</h1>
+            <p>Get <b>50% OFF & MORE</b> on all your favorite footwear!</p>
+            <a href="#products" class="btn btn-diwali">SHOP NOW AT NEW KASHMIR FOOTWEAR</a>
+        </div>
+        <div class="diwali-pic">
+            <img src="/New-Kashmir-Footwear/DIWALI1.jpg" alt="Happy Diwali" class="diwali-img">
+        </div>
+    </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about" class="py-5">
@@ -713,7 +846,9 @@ html {
 </a>
 
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    
+  </script>
   
 </body>
 </html>
