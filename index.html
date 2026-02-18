@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.fog.min.js"></script>
 
 
-  <link rel="icon" href="final_logo-removebg-preview.png" type="image/png">
+  <link rel="icon" href="pics/final_logo-removebg-preview.png" type="image/png">
 
 
   <!-- Google Font -->
@@ -117,7 +117,8 @@ html {
   /* Our Shop Section */
 .shop-img {
   height: 220px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f6f7fb;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
@@ -155,18 +156,165 @@ html {
   .shop-img { height: auto; }
   .shop-img-card { margin-bottom: 1rem; }
 }
+/* ============================= */
+/* Pinterest Masonry Shop Grid   */
+/* ============================= */
 
-    /* Product cards */
-    .product-card {
-      border-radius: var(--card-radius);
-      overflow: hidden;
-      border: 0;
-      box-shadow: 0 6px 22px rgba(32,40,60,0.06);
-      transition: transform .22s ease, box-shadow .22s ease;
-      background: white;
-    }
-    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(32,40,60,0.10); }
-    .product-card img{ height:200px; width:100%; object-fit:cover; }
+.shop-masonry{
+  column-count:4;
+  column-gap:20px;
+}
+
+.shop-item{
+  break-inside:avoid;
+  margin-bottom:20px;
+}
+
+/* Tablet */
+@media(max-width:992px){
+  .shop-masonry{ column-count:3; }
+}
+
+/* Small Phones */
+@media(max-width:576px){
+  .shop-masonry{ column-count:2; }
+}
+
+/* ============================= */
+/* Premium Showroom Card Style   */
+/* ============================= */
+
+.shop-img-card{
+  border:none;
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  transition:all .35s ease;
+  box-shadow:0 8px 28px rgba(32,40,60,.06);
+}
+
+/* Smooth Hover Glow */
+.shop-img-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 50px rgba(32,40,60,.15),
+    0 0 30px rgba(0,74,173,.08);
+}
+
+/* Auto Align Images */
+.shop-img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:#f7f8fc;
+  padding:10px;
+  transition:transform .4s ease;
+}
+
+/* Image Zoom Premium */
+.shop-img-card:hover .shop-img{
+  transform:scale(1.06);
+}
+
+.card-text{
+  font-size:.92rem;
+  line-height:1.4;
+  color:#004aad;
+}
+
+
+/* Product cards */
+.product-card {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 6px 22px rgba(32,40,60,0.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+  background: white;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(32,40,60,0.10);
+}
+
+/* ========================= */
+/* UNIFORM SHOE FRAME SYSTEM */
+/* ========================= */
+
+.product-card img{
+  width:100%;
+  height:220px;
+  object-fit:contain;      /* keep full shoe visible */
+  object-position:center;
+  background:#f6f7fb;
+
+  /* 🔥 make shoes visually bigger */
+  transform:scale(1.08);
+  transition:transform .25s ease;
+}
+
+/* Premium hover zoom */
+.product-card:hover img{
+  transform:scale(1.12);
+}
+
+/* MOBILE OPTIMIZATION */
+@media(max-width:576px){
+  .product-card img{
+    height:200px;          /* taller frame so shoe looks bigger */
+    transform:scale(1.15);
+  }
+}
+
+/* Smaller text for 3-column mobile layout */
+@media (max-width:576px){
+  .product-card h5{
+    font-size:14px;
+  }
+  .product-card p{
+    font-size:12px;
+  }
+}
+
+/* ========================= */
+/* PRODUCT ACTIONS LAYOUT    */
+/* ========================= */
+
+.product-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.product-buttons{
+  display:flex;
+  gap:6px;
+}
+
+/* MOBILE BUTTON STACK FIX */
+@media (max-width:576px){
+
+  .product-actions{
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+  }
+
+  .product-buttons{
+    width:100%;
+  }
+
+  .product-buttons .btn{
+    flex:1;
+    width:100%;
+    font-size:12px;
+    padding:6px 8px;
+  }
+}
+
+
 
     /* Contact cards */
     .contact-card {
@@ -274,118 +422,243 @@ html {
     }
 
 
+  /* ABOUT IMAGE ROW */
+  /* ABOUT IMAGE ROW */
+.about-images{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  flex-wrap:nowrap;
+}
+
+/* DESKTOP SIZE (default) */
+.about-owner-img{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:0px 4px 15px rgba(0,0,0,0.2);
+  transition:.3s;
+}
+
+.about-shop-img{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0px 4px 15px rgba(0,0,0,0.2);
+  transition:.3s;
+}
+
+/* Hover */
+.about-owner-img:hover,
+.about-shop-img:hover{
+  transform:scale(1.08);
+  box-shadow:0px 8px 20px rgba(0,0,0,0.35);
+}
+
+/* 📱 MOBILE SIZE */
+@media(max-width:576px){
+  .about-owner-img,
+  .about-shop-img{
+    width:120px;
+    height:120px;
+  }
+}
+
+
+
+
     /* DIWALI SPECIAL */
     /* Add this to your CSS */
 
 /* Update your existing .diwali-banner CSS with this */
 /* Diwali Banner Styling */
 /* ===== DIWALI BANNER STYLING ===== */
+/* ===== DIWALI BANNER STYLING ===== */
+
 .diwali-banner {
-  background: linear-gradient(135deg, #ff9d2f, #ff512f, #8e44ad);
-  color: #fff;
-  padding: 60px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: left;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg,#fff1f8,#eef8ff,#ecfff7,#fff7dc);
+    color: #444;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+/* soft gulal background clouds */
+.diwali-banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 80%, rgba(255,154,213,0.35), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(143,211,255,0.35), transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(168,255,223,0.35), transparent 45%),
+        radial-gradient(circle at 30% 30%, rgba(255,216,107,0.35), transparent 45%);
+    filter: blur(45px);
+    animation: gulalMove 12s ease-in-out infinite alternate;
+    z-index:0;
 }
 
 .diwali-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  align-items: center;
-  justify-content: center;
+    position:relative;
+    z-index:1;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Left side text */
 .diwali-content .container {
-  flex: 1;
-  min-width: 280px;
-  max-width: 500px;
+    flex: 1;
+    min-width: 280px;
 }
 
 .diwali-content h1 {
-  font-size: 4rem;
-  font-weight: 900;
-  color: gold;
-  text-shadow: 0 0 15px rgba(255,215,0,0.9), 0 0 30px #ff6f00;
-  transition: all 0.4s ease;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #ff4fa3;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 8px rgba(255,154,213,0.6),
+        0 0 14px rgba(143,211,255,0.5);
+    transition: all 0.35s ease;
 }
 
 .diwali-content p {
-  font-size: 1.2rem;
-  margin: 15px 0;
-  font-weight: 600;
-  color: #fff9e6;
-  transition: all 0.3s ease;
+    font-size: 1.2rem;
+    margin: 15px 0;
+    font-weight: 600;
+    color: #555;
+    transition: all 0.3s ease;
 }
 
 .btn-diwali {
-  display: inline-block;
-  background: gold;
-  color: #6a1b9a;
-  padding: 12px 25px;
-  margin-top: 10px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  border-radius: 50px;
-  text-decoration: none;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-  transition: all 0.4s ease;
+    display: inline-block;
+    background: linear-gradient(90deg,#ff9ad5,#8fd3ff,#a8ffdf);
+    color: #5a0a70;
+    padding: 12px 25px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(255,154,213,0.3);
+    transition: all 0.35s ease;
 }
 
 .btn-diwali:hover {
-  background: #fff;
-  color: #ff512f;
-  transform: scale(1.08);
-  box-shadow: 0 0 20px gold, 0 0 40px orange;
+    transform: translateY(-3px) scale(1.06);
+    box-shadow:
+        0 0 20px rgba(255,154,213,0.6),
+        0 0 30px rgba(143,211,255,0.5);
 }
 
-/* Right side image */
 /* Right side image */
 .diwali-pic {
-  flex: 1;
-  min-width: 280px;
-  max-width: 450px;
-  text-align: center;
+    flex: 1;
+    min-width: 280px;
+    max-width: 700px;
+    text-align: center;
+}
+/* Slideshow box */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 16 / 9;   /* ⭐ keeps landscape shape automatically */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    background:white; /* clean background */
 }
 
-.diwali-img {
-  width: 100%;
-  max-width: 400px;   /* Increased image size */
-  height: auto;
-  border-radius: 20px;
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+/* Slides */
+.slideshow-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;   /* ⭐ NO CROPPING */
+    object-position: center;
+
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.8s ease, opacity 0.8s ease;
+
+    pointer-events: none;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
 }
 
-.diwali-img:hover {
-  transform: scale(1.12);
-  box-shadow: 0 0 30px gold, 0 0 60px orange;
+.slideshow-img.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 2;
 }
+
+/* Hover zoom only on desktop */
+@media (hover:hover){
+    .slideshow-container:hover .slideshow-img.active {
+        transform: scale(1.05);
+    }
+}
+
 
 /* Hover highlight effect for text */
-.diwali-content:hover h1,
-.diwali-content:hover p {
-  transform: scale(1.05);
-  color: #ffe066;
-  text-shadow: 0 0 20px #ffea00, 0 0 40px #ff6f00;
+.diwali-content:hover h1{
+    transform: scale(1.04);
+    color:#ff2f92;
+    text-shadow:
+        0 0 12px rgba(255,154,213,0.8),
+        0 0 18px rgba(143,211,255,0.7);
+}
+
+/* gulal motion animation */
+@keyframes gulalMove{
+    0%{ transform: translateY(0px) scale(1); }
+    100%{ transform: translateY(-20px) scale(1.08); }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .diwali-content {
-    flex-direction: column;
-    text-align: center;
-  }
-  .diwali-content .container {
-    max-width: 100%;
-  }
+    .diwali-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .diwali-content .container {
+        max-width: 100%;
+    }
+
+    .diwali-pic {
+        max-width: 100%;
+    }
+
+    .slideshow-container {
+        max-width: 90%;
+        height: 300px;
+    }
 }
+
+
+/* Note: The diwali-img rule is no longer needed since it's replaced by the slideshow-img rule */
+/* .diwali-img {
+    display: none;
+} */
 
 
   </style>
@@ -399,7 +672,7 @@ html {
    style="display:inline-block; transition:transform 0.3s ease;" 
    onmouseover="this.style.transform='scale(1.1)'" 
    onmouseout="this.style.transform='scale(1)'">
-    <img src="cropped_circle_image.png" alt="Logo" class="me-2" style="height:40px; width:40px; border-radius:50%; border:2px solid #004aad;">
+    <img src="pics/cropped_circle_image.png" alt="Logo" class="me-2" style="height:40px; width:40px; border-radius:50%; border:2px solid #004aad;">
    New Kashmir Footwear
 </a>
 
@@ -411,8 +684,8 @@ html {
         <ul class="navbar-nav ms-auto gap-2">
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#owner">Owner</a></li>
-          <li class="nav-item"><a class="nav-link" href="#our-shop">Our Shop</a></li>
           <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#our-shop">Our Shop</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
         </ul>
@@ -431,12 +704,20 @@ html {
 <section class="diwali-banner" id="diwali-banner">
     <div class="diwali-content">
         <div class="container">
-            <h1>BIG DIWALI SALE!</h1>
+            <h1>BIG HOLI SALE!</h1>
             <p>Get <b>50% OFF & MORE</b> on all your favorite footwear!</p>
             <a href="#location" class="btn btn-diwali">SHOP NOW AT NEW KASHMIR FOOTWEAR</a>
         </div>
         <div class="diwali-pic">
-            <img src="DIWALI1.jpg" alt="Happy Diwali" class="diwali-img">
+            <div class="slideshow-container">
+                <img src="pics/adidassneaker1.png" alt="Happy Diwali" class="diwali-img slideshow-img active">
+                <img src="pics/nikejordan1.png" alt="Diwali Decorations" class="diwali-img slideshow-img">
+                <img src="pics/adidadterrex.png" alt="Diwali Lights" class="diwali-img slideshow-img">
+                <img src="pics/pumamulti.png" alt="Diwali Sweets" class="diwali-img slideshow-img">
+                <img src="pics/nikecapsule.png" alt="Diwali Fireworks" class="diwali-img slideshow-img">
+                <img src="pics/nikenet.png" alt="Diwali Fireworks" class="diwali-img slideshow-img">
+                <img src="pics/nikejordan2.png" alt="Diwali Fireworks" class="diwali-img slideshow-img">
+            </div>
         </div>
     </div>
 </section>
@@ -456,29 +737,17 @@ html {
       </div>
       <div class="col-md-6 text-center">
         <!-- owner + shop images -->
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <div class="about-images">
           
-      <!-- Owner Image (circular) -->
-<img src="owner4.jpg" 
-  alt="Owner - Mr Ahmad Fuzail Khan" 
-  width="300" height="300"
-  style="object-fit:cover; border-radius:50%; margin-top:4cm;
-         box-shadow:0px 4px 15px rgba(0,0,0,0.2); transition:all 0.3s ease;"
-  onmouseover="this.style.transform='scale(1.08)'; this.style.boxShadow='0px 8px 20px rgba(0,0,0,0.35)';"
-  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0px 4px 15px rgba(0,0,0,0.2)';">
+        <!-- Owner Image -->
+        <img src="pics/owner4.jpg" 
+          alt="Owner - Mr Ahmad Fuzail Khan" 
+          class="about-owner-img">
 
-<!-- Shop Image (rectangular) -->
-<img src="shopimg3.jpg" 
-  alt="New Kashmir Footwear Shop" 
-  style="max-width:300px; height:auto; border-radius:20px; 
-         box-shadow:0px 4px 15px rgba(0,0,0,0.2); transition:all 0.3s ease;"
-  onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0px 8px 20px rgba(0,0,0,0.35)';"
-  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0px 4px 15px rgba(0,0,0,0.2)';">
-
-
-
-
-
+        <!-- Shop Image -->
+        <img src="pics/shopimg3.jpg" 
+          alt="New Kashmir Footwear Shop" 
+          class="about-shop-img">
         </div>
       </div>
     </div>
@@ -495,16 +764,16 @@ html {
       <div class="row g-4 owner-gallery">
         <!-- Add/replace these image filenames with your actual photos -->
         <div class="col-6 col-sm-4 col-md-3">
-          <img src="owner5.jpg" alt="Owner Photo 1" class="img-fluid">
+          <img src="pics/owner5.jpg" alt="Owner Photo 1" class="img-fluid">
         </div>
         <div class="col-6 col-sm-4 col-md-3">
-          <img src="owner9.jpg" alt="Owner Photo 2" class="img-fluid">
+          <img src="pics/owner9.jpg" alt="Owner Photo 2" class="img-fluid">
         </div>
         <div class="col-6 col-sm-4 col-md-3">
-          <img src="owner7.jpg" alt="Owner Photo 3" class="img-fluid">
+          <img src="pics/owner7.jpg" alt="Owner Photo 3" class="img-fluid">
         </div>
         <div class="col-6 col-sm-4 col-md-3">
-          <img src="owner8.jpg" alt="Owner Photo 4" class="img-fluid">
+          <img src="pics/owner8.jpg" alt="Owner Photo 4" class="img-fluid">
         </div>
 
         <!-- You can add more columns the same way; grid will wrap responsively -->
@@ -519,118 +788,6 @@ html {
       <p class="mt-4 text-center text-muted fst-italic">Owner and Founder</p>
     </div>
   </section>
-
-
-
-<!-- Our Shop Section -->
-<section id="our-shop" class="py-5 bg-light">
-  <div class="container">
-    <h2 class="section-title text-center">Our Shop</h2>
-    <p class="text-center text-muted mb-4">
-      Welcome to New Kashmir Footwear! Explore our wide range of stylish, comfortable, and high-quality shoes for every occasion. Step in and experience footwear like never before.
-    </p>
-
-    <div class="row g-4">
-      <!-- Shop Card 1 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg3.jpg" alt="Shop Interior 1" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Step into quality. Find us at New Kashmir Footwear</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 2 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg2.jpg" alt="Shop Interior 2" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Family-owned and customer-focused. We're here to help you step out in style.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 3 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg6.jpg" alt="Shop Exterior" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Find your fit. Our friendly team is ready to assist you</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 4 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg4.jpg" alt="Kids Section" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center"style="color:#004aad;">Explore endless choices. Our walls are a testament to our wide selection.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 5 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg10-removebg-preview-removebg-preview.jpg" alt="Display Racks" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Lace up and go. The latest sneakers for every stride.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 6 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg7.jpg" alt="Cash Counter" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Elevate your look. Browse our collection of stylish and modern footwear</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop Card 7 -->
-<div class="col-12 col-sm-6 col-md-4">
-  <div class="card shop-img-card h-100 shadow-sm rounded">
-    <img src="shopimg5.jpg" alt="Sports Section" class="card-img-top shop-img">
-    <div class="card-body">
-      <p class="card-text text-muted text-center" style="color:#004aad;">
-        Relax and find your perfect pair. We have comfort and style in stock
-      </p>
-    </div>
-  </div>
-</div>
-
-      <!-- Shop Card 8 -->
-      <div class="col-12 col-sm-6 col-md-4">
-        <div class="card shop-img-card h-100 shadow-sm rounded">
-          <img src="shopimg9.jpg" alt="Trial Area" class="card-img-top shop-img">
-          <div class="card-body">
-            <p class="card-text text-muted text-center" style="color:#004aad;">Your next favorite shoes are waiting. Come on in and discover them.</p>
-          </div>
-        </div>
-      </div>
-
-     <!-- Shop Card 9 -->
-<div class="col-12 col-sm-6 col-md-4">
-  <div class="card shop-img-card h-100 shadow-sm rounded">
-    <img src="shopimg8.jpg" alt="Showcase Wall" class="card-img-top shop-img">
-    <div class="card-body">
-      <p class="card-text text-muted text-center" style="color:#004aad;">
-        Performance and style combined. Your journey to better footwear starts here.
-      </p>
-    </div>
-  </div>
-</div>
-
-    </div>
-  </div>
-</section>
-
-
-
  <!-- PRODUCTS -->
 <section id="products" class="py-5 bg-white">
   <div class="container">
@@ -641,15 +798,15 @@ html {
 
     <div class="row gy-4">
       <!-- Product 1 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoes1.avif" alt="Men's Shoes" class="img-fluid">
+          <img src="pics/adidadterrex.png" alt="Men's Shoes" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Adidas Terex Shoes</h5>
-            <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹3000</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Adidas Terrex Trail Shoes</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹2999</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -659,15 +816,15 @@ html {
       </div>
 
       <!-- Product 2 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoesimg5.jpeg" alt="Red Chief" class="img-fluid">
+          <img src="pics/nikejordan1.png" alt="Red Chief" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Red Chief Leather Shoes</h5>
-            <p class="text-muted mb-2">Premium leather footwear combining durability with timeless class.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹3699</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Nike Air Jordan 1 Mid</h5>
+            <!-- <p class="text-muted mb-2">Premium leather footwear combining durability with timeless class.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -677,15 +834,15 @@ html {
       </div>
 
       <!-- Product 3 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoesimg4.avif" alt="Kids shoes" class="img-fluid">
+          <img src="pics/nikecapsule.png" alt="Kids shoes" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Puma Nitro Shoes</h5>
-            <p class="text-muted mb-2">High-performance running shoes with advanced cushioning and speed.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹2899</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Nike Air Max SC</h5>
+            <!-- <p class="text-muted mb-2">High-performance running shoes with advanced cushioning and speed.</p> -->
+            <div class="product-actions">
+              <div><strong>₹3299</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -695,15 +852,15 @@ html {
       </div>
 
       <!-- Product 4 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoes2.webp" alt="Sports Shoes" class="img-fluid">
+          <img src="pics/pumamulti.png" alt="Sports Shoes" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Ladies Sandals</h5>
-            <p class="text-muted mb-2">Elegant, lightweight sandals designed for everyday comfort and style</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹1799</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Puma Future Rider</h5>
+            <!-- <p class="text-muted mb-2">Elegant, lightweight sandals designed for everyday comfort and style</p> -->
+            <div class="product-actions">
+              <div><strong>₹2999</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -713,15 +870,15 @@ html {
       </div>
 
       <!-- Product 5 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoes3.webp" alt="Women’s Heels" class="img-fluid">
+          <img src="pics/nikenet.png" alt="Women’s Heels" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Kids’ Wear</h5>
-            <p class="text-muted mb-2">Fun, durable shoes made to keep up with active little feet.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹1399</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Nike Air Zoom Running Shoes</h5>
+            <!-- <p class="text-muted mb-2">Fun, durable shoes made to keep up with active little feet.</p> -->
+            <div class="product-actions">
+              <div><strong>₹2799</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -731,15 +888,15 @@ html {
       </div>
 
       <!-- Product 6 -->
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-6 col-md-4 col-lg-3">
         <div class="product-card">
-          <img src="shoeimg7.jpeg" alt="Kids Sandals" class="img-fluid">
+          <img src="pics/nikejordan2.png" alt="Kids Sandals" class="img-fluid">
           <div class="p-3">
-            <h5 class="mb-1">Nike Air Max</h5>
-            <p class="text-muted mb-2">Iconic sneakers with superior cushioning and street-style appeal.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div><strong>₹3399</strong></div>
-              <div class="d-flex gap-2">
+            <h5 class="mb-1">Nike Air Jordan 1 High (UNC Blue)</h5>
+            <!-- <p class="text-muted mb-2">Iconic sneakers with superior cushioning and street-style appeal.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
                 <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
                 <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
               </div>
@@ -747,9 +904,269 @@ html {
           </div>
         </div>
       </div>
+
+      <!-- Product 7 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/puma1.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Puma X-Ray 2 Square</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹2499</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/adidassneaker1.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Adidas VL Court Classics</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 9 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/adidasgortex.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Adidas Response Super</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹2899</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 10 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/newbalance.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">New Balance 9060</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹3499</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+      
+      <!-- Product 11 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/pumasports.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Puma Nitro Elite</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>      
+
+      <!-- Product 12 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/nikewhitesports.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Nike Air Max 270</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹3299</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>      
+
+      <!-- Product 13 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/nikewhitesports2.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Nike Air Max Alpha Trainer</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹3399</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>        
+
+      <!-- Product 14 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/nikejordan3.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Nike Dunk Low (Green/Blue/Red Swoosh)</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+
+      <!-- Product 15 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/nikezooom2.png " alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">Nike Air Zoom Pegasus</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹2699</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+      
+      <!-- Product 16 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <img src="pics/newbalance2.png" alt="Men's Shoes" class="img-fluid">
+          <div class="p-3">
+            <h5 class="mb-1">New Balance FuelCell Rebel</h5>
+            <!-- <p class="text-muted mb-2">Rugged outdoor shoes built for adventure and all-terrain performance.</p> -->
+            <div class="product-actions">
+              <div><strong>₹1999</strong></div>
+              <div class="product-buttons">
+                <a href="tel:+919335513351" class="btn btn-sm btn-outline-primary">Call</a>
+                <a href="https://wa.me/919335513351" target="_blank" class="btn btn-sm btn-primary">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>        
+
     </div>
   </div>
 </section>
+
+<!-- Our Shop Section -->
+<section id="our-shop" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center">Our Shop</h2>
+    <p class="text-center text-muted mb-4">
+      Welcome to New Kashmir Footwear! Explore our wide range of stylish, comfortable, and high-quality shoes for every occasion.
+    </p>
+
+    <!-- Pinterest Grid -->
+    <div class="shop-masonry">
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg3.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Step into quality. Find us at New Kashmir Footwear</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg2.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Family-owned and customer-focused.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg6.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Find your fit. Our friendly team is ready.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg4.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Explore endless choices.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg10-removebg-preview-removebg-preview.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Latest sneakers for every stride.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg7.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Elevate your look.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg5.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Comfort and style in stock.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg9.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Your next favorite shoes are waiting.</p></div>
+        </div>
+      </div>
+
+      <div class="shop-item">
+        <div class="card shop-img-card">
+          <img src="pics/shopimg8.jpg" class="shop-img">
+          <div class="card-body"><p class="card-text text-center">Performance and style combined.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
 
 
@@ -847,8 +1264,38 @@ html {
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
-    
   </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slideshow-img');
+    const totalSlides = slides.length;
+
+    if(totalSlides === 0) return; // safety check
+
+    function showSlides() {
+        slides.forEach(slide => slide.classList.remove('active'));
+
+        slideIndex++;
+
+        if (slideIndex > totalSlides) {
+            slideIndex = 1;
+        }
+
+        slides[slideIndex - 1].classList.add('active');
+    }
+
+    // show first slide
+    showSlides();
+
+    // autoplay
+    setInterval(showSlides, 3000);
+
+});
+</script>
+
   
 </body>
 </html>
